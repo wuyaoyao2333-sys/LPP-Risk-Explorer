@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lpp-risk-explorer
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: LPP_OUTPUT_DIR
+        value: /tmp/lpp-risk-explorer

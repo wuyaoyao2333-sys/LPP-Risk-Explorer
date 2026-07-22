@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Cohort Explorer - LPP Risk Explorer{% endblock %}
+{% block content %}
+<section class="shell workspace">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Cohort explorer</span>
+      <h1>Reference LPP distribution</h1>
+    </div>
+    <p>Use the cohort explorer to inspect how standardized LPP scores distribute across tumor type, TNM stage, BMI group, and risk group.</p>
+  </div>
+
+  <section class="panel chart-panel">
+    <div class="panel-heading">
+      <h2>Distribution by tumor type</h2>
+      <span>Boxplot with patient-level points</span>
+    </div>
+    <div id="tumorDistribution" class="plot-area tall"></div>
+  </section>
+
+  <section class="insight-grid">
+    <div class="panel">
+      <div class="panel-heading"><h2>TNM stage</h2><span>I-IV</span></div>
+      <div id="stageDistribution" class="plot-area"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h2>BMI group</h2><span>Context only</span></div>
+      <div id="bmiDistribution" class="plot-area"></div>
+    </div>
+  </section>
+
+  <section class="panel chart-panel">
+    <div class="panel-heading">
+      <h2>Risk group distribution</h2>
+      <span>Low-risk and high-risk standardized score ranges</span>
+    </div>
+    <div id="riskDistribution" class="plot-area"></div>
+  </section>
+</section>
+{% endblock %}

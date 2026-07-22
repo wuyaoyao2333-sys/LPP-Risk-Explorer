@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LPP Risk Explorer{% endblock %}</title>
+    <link href="{{ url_for('static', filename='vendor/bootstrap-5.3.3.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid shell">
+          <a class="navbar-brand brand-lockup" href="{{ url_for('index') }}">
+            <span class="brand-mark">LPP</span>
+            <span>
+              <span class="brand-title">Risk Explorer</span>
+              <span class="brand-subtitle">Inflammation-nutrition survival platform</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('single_patient') }}">Single patient</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('batch_prediction') }}">Batch prediction</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('cohort_explorer') }}">Cohort explorer</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('documentation') }}">Documentation</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <p>{{ disclaimer }}</p>
+        <span class="model-pill {% if model_status.available %}is-ready{% endif %}">{{ model_status.label }}</span>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='vendor/bootstrap-5.3.3.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/plotly-2.35.2.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/lucide-1.23.0.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/plots.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+    <script>
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    </script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

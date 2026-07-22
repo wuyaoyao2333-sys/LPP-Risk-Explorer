@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Documentation - LPP Risk Explorer{% endblock %}
+{% block content %}
+<section class="shell workspace documentation">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Documentation</span>
+      <h1>Model notes</h1>
+    </div>
+    <p>This calculator is intended for nutritionally at-risk non-hematologic solid tumor patients.</p>
+  </div>
+
+  <section class="doc-grid">
+    <article class="panel">
+      <h2>What is LPP score?</h2>
+      <p>LPP combines inflammation, nutrition assessment, and visceral protein status through LCR, PG-SGA, and prealbumin.</p>
+    </article>
+    <article class="panel">
+      <h2>Required inputs</h2>
+      <p>LCR or lymphocyte plus CRP, PG-SGA score, and prealbumin. Prealbumin is converted internally to mg/L.</p>
+    </article>
+    <article class="panel">
+      <h2>LCR calculation</h2>
+      <p>When lymphocyte and CRP are supplied, LCR is calculated as lymphocyte / max(CRP, 0.1).</p>
+    </article>
+    <article class="panel">
+      <h2>Unit handling</h2>
+      <p>Prealbumin supports mg/L, g/L, and mg/dL. Values are harmonized to mg/L before model scoring.</p>
+    </article>
+    <article class="panel">
+      <h2>Risk groups</h2>
+      <p>High risk is assigned when the standardized LPP score is greater than or equal to {{ "%.3f"|format(summary.cutoff) }}.</p>
+    </article>
+    <article class="panel">
+      <h2>Survival probabilities</h2>
+      <p>The Random Survival Forest estimates overall survival probabilities at 12, 24, 36, and 60 months.</p>
+    </article>
+    <article class="panel">
+      <h2>Model performance</h2>
+      <p>Training C-index {{ "%.3f"|format(metadata.performance_summary.training_c_index) }}, internal validation C-index {{ "%.3f"|format(metadata.performance_summary.internal_validation_c_index) }}, external validation C-index {{ "%.3f"|format(metadata.performance_summary.external_validation_c_index) }}.</p>
+    </article>
+    <article class="panel">
+      <h2>Context variables</h2>
+      <p>Tumor type, TNM stage, and BMI group are used only for reference percentile comparison and do not alter the LPP prediction.</p>
+    </article>
+    <article class="panel">
+      <h2>Not intended for</h2>
+      <p>Hematological malignancies, benign tumors, pediatric patients, or patients outside the model development context.</p>
+    </article>
+    <article class="panel">
+      <h2>Version history</h2>
+      <p>Version {{ metadata.version }}. Created {{ metadata.created_at }}. Citation placeholder: manuscript in preparation.</p>
+    </article>
+  </section>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "model_unit": "mg/L",
+  "supported_units": [
+    "mg/L",
+    "g/L",
+    "mg/dL"
+  ],
+  "conversion": {
+    "mg/L": 1,
+    "g/L": 1000,
+    "mg/dL": 10
+  },
+  "reasonable_range_mg_L": [
+    20,
+    600
+  ],
+  "warnings": {
+    "mg_L_below_1": "This prealbumin value is unusually low for mg/L and may be entered in g/L.",
+    "gl_confirmation": "Values entered in g/L are multiplied by 1000 to mg/L.",
+    "range": "Converted prealbumin is outside 20-600 mg/L."
+  }
+}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}LPP Risk Explorer{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">LPP Risk Explorer</span>
+      <h1>An interpretable inflammation-nutrition risk platform for nutritionally at-risk solid tumors</h1>
+      <p class="hero-lede">Estimate overall survival risk from LCR, PG-SGA, and prealbumin, then place the result against a reference cohort.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('single_patient') }}"><i data-lucide="activity"></i>Single patient</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('batch_prediction') }}"><i data-lucide="upload"></i>Batch CSV</a>
+      </div>
+    </div>
+    <div class="hero-instrument" aria-label="Reference cohort overview">
+      <div class="instrument-header">
+        <span>Reference cohort</span>
+        <strong>{{ stats.n }}</strong>
+      </div>
+      <div class="instrument-ruler" style="--cutoff-position: {{ '%.3f'|format(stats.cutoff * 100) }}%">
+        <span class="ruler-blue"></span>
+        <span class="ruler-red"></span>
+        <span class="ruler-cutoff" style="left: {{ '%.3f'|format(stats.cutoff * 100) }}%"></span>
+      </div>
+      <div class="instrument-metrics">
+        <div>
+          <span>Cutoff</span>
+          <strong>{{ "%.3f"|format(stats.cutoff) }}</strong>
+        </div>
+        <div>
+          <span>High risk</span>
+          <strong>{{ "%.0f"|format(stats.high_risk_pct or 0) }}%</strong>
+        </div>
+        <div>
+          <span>Inputs</span>
+          <strong>3</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shell feature-band">
+  <a class="feature-tile" href="{{ url_for('single_patient') }}">
+    <i data-lucide="calculator"></i>
+    <span>LCR auto-calculation</span>
+  </a>
+  <a class="feature-tile" href="{{ url_for('single_patient') }}">
+    <i data-lucide="flask-conical"></i>
+    <span>Prealbumin unit harmonization</span>
+  </a>
+  <a class="feature-tile" href="{{ url_for('single_patient') }}">
+    <i data-lucide="line-chart"></i>
+    <span>Individual survival curve</span>
+  </a>
+  <a class="feature-tile" href="{{ url_for('cohort_explorer') }}">
+    <i data-lucide="scatter-chart"></i>
+    <span>Reference percentile</span>
+  </a>
+  <a class="feature-tile" href="{{ url_for('batch_prediction') }}">
+    <i data-lucide="file-down"></i>
+    <span>Exportable results</span>
+  </a>
+</section>
+{% endblock %}

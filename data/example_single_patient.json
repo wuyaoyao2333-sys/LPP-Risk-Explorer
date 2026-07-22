@@ -1,0 +1,12 @@
+{
+  "patient_id": "P001",
+  "input_mode": "auto_lcr",
+  "lymphocyte": 0.8,
+  "CRP": 35,
+  "PGSGA_patient": 12,
+  "prealbumin": 150,
+  "prealbumin_unit": "mg/L",
+  "tumor_type": "gastric cancer",
+  "stage_group": "IV",
+  "bmi_group": "underweight"
+}

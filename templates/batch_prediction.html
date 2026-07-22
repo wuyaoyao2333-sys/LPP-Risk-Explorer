@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Batch Prediction - LPP Risk Explorer{% endblock %}
+{% block content %}
+<section class="shell workspace">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Batch prediction</span>
+      <h1>CSV risk scoring</h1>
+    </div>
+    <p>Upload Format A with lymphocyte and CRP, or Format B with LCR already calculated.</p>
+  </div>
+
+  <div class="two-column batch-layout">
+    <form class="panel" method="post" enctype="multipart/form-data">
+      <div class="panel-heading">
+        <h2>Upload CSV</h2>
+        <a href="{{ url_for('example_batch') }}" class="text-link"><i data-lucide="download"></i>Example CSV</a>
+      </div>
+      <label class="upload-zone">
+        <input type="file" name="batch_file" accept=".csv" required>
+        <i data-lucide="file-up"></i>
+        <span>Select CSV file</span>
+      </label>
+      <button class="btn btn-primary w-100" type="submit"><i data-lucide="table"></i>Run batch prediction</button>
+    </form>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Expected columns</h2>
+        <span>patient_id is optional</span>
+      </div>
+      <pre class="schema-box">patient_id,lymphocyte,CRP,PGSGA_patient,prealbumin,prealbumin_unit
+patient_id,LCR,PGSGA_patient,prealbumin,prealbumin_unit</pre>
+    </section>
+  </div>
+
+  {% if batch_result %}
+  <section class="panel chart-panel">
+    {% if batch_result.ok %}
+    <div class="panel-heading">
+      <div>
+        <h2>Batch results</h2>
+        <span>{{ batch_result.summary.valid_n }} valid rows from {{ batch_result.summary.n }} uploaded rows</span>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('download_batch', filename=batch_result.filename) }}"><i data-lucide="download"></i>Download results.csv</a>
+    </div>
+    <div class="batch-plot-grid">
+      <div id="batchRiskGroups" class="plot-area compact"></div>
+      <div id="batchHistogram" class="plot-area compact"></div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm result-table">
+        <thead>
+          <tr>
+            {% for key in batch_result.records[0].keys() %}
+            <th>{{ key }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in batch_result.records %}
+          <tr>
+            {% for value in row.values() %}
+            <td>{{ value }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <script>
+      window.LPP_BATCH = {{ batch_result.all_records|tojson }};
+    </script>
+    {% else %}
+    <div class="empty-state">
+      <h2>{{ batch_result.message }}</h2>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

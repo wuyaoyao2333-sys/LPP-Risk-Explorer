@@ -1,0 +1,58 @@
+{
+  "model_name": "LPP Risk Explorer",
+  "score_name": "LPP score",
+  "version": "1.2.0",
+  "model_type": "Random Survival Forest",
+  "model_file": "models/final_LPP_model.joblib",
+  "inputs": [
+    "LCR",
+    "PGSGA_patient",
+    "prealbumin_mg_L"
+  ],
+  "model_features": [
+    "risk_LCR",
+    "PGSGA_patient",
+    "risk_prealbumin"
+  ],
+  "derived_inputs": [
+    "LCR from lymphocyte and CRP",
+    "risk_LCR = -LCR",
+    "risk_prealbumin = -prealbumin_mg_L"
+  ],
+  "model_parameters": {
+    "feature_mode": "expanded",
+    "n_estimators": 80,
+    "min_samples_leaf": 2,
+    "max_depth": 8,
+    "max_features": "sqrt",
+    "model_seed": 20260729
+  },
+  "model_fit_scope": "Full-cohort-fitted final LPP model",
+  "cutoff": 0.241,
+  "raw_cutoff": 257.6227437747707,
+  "cutoff_source": "Article-reported standardized LPP cutoff",
+  "normalization_method": "Fixed linear conversion from the raw model score to the article-standardized LPP scale",
+  "normalization_origin": 0.0,
+  "normalization_scale": 1068.9740405592145,
+  "score_min_reference": 0.0,
+  "score_max_reference": 1.0,
+  "raw_score_min_reference": 45.55229743373156,
+  "raw_score_max_reference": 1092.3872854798428,
+  "time_points_months": [
+    12,
+    24,
+    36,
+    60
+  ],
+  "reference_population": "NRS2002 >=3 non-hematologic solid tumor patients with complete core inflammatory variables",
+  "performance_summary": {
+    "training_c_index": 0.7565044197845578,
+    "internal_validation_c_index": 0.784688272452623,
+    "external_validation_c_index": 0.7559597801165714,
+    "internal_mean_auc_12_60m": 0.8028855718022438,
+    "external_mean_auc_12_60m": 0.7784381738652966,
+    "estimate_scope": "Apparent subgroup estimates from the full-cohort-fitted model"
+  },
+  "created_at": "2026-07-05",
+  "disclaimer": "Research use and clinical decision support only."
+}

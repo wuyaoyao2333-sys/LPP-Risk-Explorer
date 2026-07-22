@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LPP Risk Explorer Report</title>
+    <link href="{{ url_for('static', filename='vendor/bootstrap-5.3.3.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body class="report-body">
+    <main class="report-page">
+      <header class="report-header">
+        <div>
+          <span class="eyebrow">Individual report</span>
+          <h1>LPP Risk Explorer</h1>
+        </div>
+        <div class="report-actions">
+          <span>{{ generated_at }}</span>
+          <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </header>
+
+      {% if result.ok %}
+      <section class="report-summary">
+        <div>
+          <span>Standardized LPP score</span>
+          <strong>{{ "%.3f"|format(result.LPP_score) }}</strong>
+        </div>
+        <div>
+          <span>Risk group</span>
+          <strong>{{ result.risk_group }}</strong>
+        </div>
+        <div>
+          <span>Cutoff</span>
+          <strong>{{ "%.3f"|format(result.cutoff) }}</strong>
+        </div>
+        <div>
+          <span>Overall percentile</span>
+          <strong>{{ "%.0f"|format(result.percentiles.overall or 0) }}%</strong>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h2>Input variables</h2>
+        <table class="table table-sm">
+          <tbody>
+            <tr><th>LCR</th><td>{{ "%.4f"|format(result.inputs.LCR) }}</td></tr>
+            <tr><th>PG-SGA</th><td>{{ "%.1f"|format(result.inputs.PGSGA_patient) }}</td></tr>
+            <tr><th>Prealbumin</th><td>{{ result.inputs.prealbumin_conversion }}</td></tr>
+            <tr><th>CRP adjustment</th><td>{{ result.inputs.CRP_adj if result.inputs.CRP_adj is not none else "Direct LCR input" }}</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="report-section">
+        <h2>Predicted OS probabilities</h2>
+        <table class="table table-sm">
+          <thead><tr><th>Time point</th><th>Predicted OS</th></tr></thead>
+          <tbody>
+            {% for month in ["12", "24", "36", "60"] %}
+            <tr><td>{{ month }} months</td><td>{{ "%.1f"|format(result.survival[month] * 100) }}%</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="report-section">
+        <h2>Survival curve</h2>
+        <div id="reportSurvivalCurve" class="plot-area report-plot"></div>
+      </section>
+
+      <section class="report-section">
+        <h2>Variable contribution</h2>
+        <table class="table table-sm">
+          <thead><tr><th>Variable</th><th>Value</th><th>Reference median</th><th>Contribution</th></tr></thead>
+          <tbody>
+            {% for row in result.contributions %}
+            <tr>
+              <td>{{ row.variable }}</td>
+              <td>{{ "%.3f"|format(row.value) }}</td>
+              <td>{{ "%.3f"|format(row.reference_median) }}</td>
+              <td>{{ "%.3f"|format(row.delta_score) }} ({{ row.direction }})</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% else %}
+      <section class="report-section">
+        <h2>Report could not be generated</h2>
+        {% for error in result.errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <footer class="report-footer">{{ disclaimer }}</footer>
+    </main>
+    <script src="{{ url_for('static', filename='vendor/plotly-2.35.2.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/plots.js') }}"></script>
+    <script>
+      window.REPORT_RESULT = {{ result|tojson }};
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.REPORT_RESULT && window.REPORT_RESULT.ok) {
+          window.LPPPlots.renderSurvivalCurve(window.REPORT_RESULT, "reportSurvivalCurve", true);
+        }
+      });
+    </script>
+  </body>
+</html>
