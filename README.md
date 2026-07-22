@@ -6,7 +6,7 @@ The production website is a browser-only application. The fitted Random Survival
 
 ## Deploy to EdgeOne Pages
 
-[![Deploy with EdgeOne Makers](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/pages/new?repository-url=https%3A%2F%2Fgithub.com%2Fwuyaoyao2333-sys%2FLPP-Risk-Explorer&output-directory=site)
+[![Deploy with EdgeOne Makers](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://console.cloud.tencent.com/edgeone/makers/new?repository-url=https%3A%2F%2Fgithub.com%2Fwuyaoyao2333-sys%2FLPP-Risk-Explorer)
 
 Import this repository into EdgeOne Pages and use:
 
