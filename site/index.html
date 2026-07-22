@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="LPP Risk Explorer for inflammation-nutrition survival risk estimation in nutritionally at-risk solid tumors.">
+    <title>LPP Risk Explorer</title>
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <script defer src="./assets/vendor/bootstrap-5.3.3.bundle.min.js"></script>
+    <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
+    <script defer src="./assets/js/common.js?v=1.3.2"></script>
+  </head>
+  <body>
+    <div data-site-header></div>
+    <main>
+      <section class="dashboard-hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Inflammation-nutrition survival model</span>
+            <h1>LPP Risk Explorer</h1>
+            <p class="hero-lede">Estimate overall survival risk from LCR, PG-SGA, and prealbumin, then place the result against a reference cohort of nutritionally at-risk solid tumor patients.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./single-patient.html"><i data-lucide="activity"></i>Single patient</a>
+              <a class="btn btn-outline-secondary" href="./batch-prediction.html"><i data-lucide="upload"></i>Batch CSV</a>
+            </div>
+          </div>
+          <div class="hero-instrument" aria-label="Reference cohort overview">
+            <div class="instrument-header">
+              <span>Reference cohort</span>
+              <strong data-reference-count>1,901</strong>
+            </div>
+            <div class="instrument-ruler" style="--cutoff-position: 24.1%">
+              <span class="ruler-cutoff" style="left: 24.1%"></span>
+            </div>
+            <div class="instrument-metrics">
+              <div><span>Cutoff</span><strong data-cutoff-value>0.241</strong></div>
+              <div><span>High risk</span><strong data-high-risk-percent>46%</strong></div>
+              <div><span>Inputs</span><strong>3</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell feature-band" aria-label="Calculator modules">
+        <a class="feature-tile" href="./single-patient.html"><i data-lucide="calculator"></i><span>LCR auto-calculation</span></a>
+        <a class="feature-tile" href="./single-patient.html"><i data-lucide="flask-conical"></i><span>Prealbumin unit harmonization</span></a>
+        <a class="feature-tile" href="./single-patient.html"><i data-lucide="line-chart"></i><span>Individual survival curve</span></a>
+        <a class="feature-tile" href="./cohort-explorer.html"><i data-lucide="scatter-chart"></i><span>Reference percentile</span></a>
+        <a class="feature-tile" href="./batch-prediction.html"><i data-lucide="file-down"></i><span>Exportable results</span></a>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

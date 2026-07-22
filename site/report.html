@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LPP Risk Explorer Report</title>
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <script defer src="./assets/vendor/plotly-2.35.2.min.js"></script>
+    <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
+    <script defer src="./assets/js/plots.js?v=1.3.2"></script>
+    <script defer src="./assets/js/report.js?v=1.3.2"></script>
+  </head>
+  <body class="report-body">
+    <main class="report-page">
+      <header class="report-header">
+        <div><span class="eyebrow">Individual report</span><h1>LPP Risk Explorer</h1></div>
+        <div class="report-actions">
+          <span id="reportGeneratedAt"></span>
+          <div class="report-action-row">
+            <a class="btn btn-outline-secondary" href="./single-patient.html"><i data-lucide="arrow-left"></i>Calculator</a>
+            <button class="btn btn-primary" type="button" onclick="window.print()"><i data-lucide="printer"></i>Print / Save as PDF</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="empty-state" id="reportMissing" hidden>
+        <h2>No prediction is available</h2>
+        <p id="reportMissingMessage">Generate a result in the single-patient calculator, then open its report.</p>
+        <a class="btn btn-primary" href="./single-patient.html">Open calculator</a>
+      </section>
+
+      <div id="reportContent" hidden>
+        <section class="report-summary">
+          <div><span>Standardized LPP score</span><strong id="reportScore"></strong></div>
+          <div><span>Risk group</span><strong id="reportRiskGroup"></strong></div>
+          <div><span>Cutoff</span><strong id="reportCutoff"></strong></div>
+          <div><span>Overall percentile</span><strong id="reportPercentile"></strong></div>
+        </section>
+
+        <section class="report-section">
+          <h2>Input variables</h2>
+          <table class="table table-sm"><tbody id="reportInputs"></tbody></table>
+        </section>
+
+        <section class="report-section">
+          <h2>Predicted OS probabilities</h2>
+          <table class="table table-sm">
+            <thead><tr><th>Time point</th><th>Predicted OS</th></tr></thead>
+            <tbody id="reportSurvivalRows"></tbody>
+          </table>
+        </section>
+
+        <section class="report-section">
+          <h2>Survival curve</h2>
+          <div id="reportSurvivalCurve" class="plot-area report-plot"></div>
+        </section>
+
+        <section class="report-section">
+          <h2>Variable contribution</h2>
+          <table class="table table-sm">
+            <thead><tr><th>Variable</th><th>Value</th><th>Reference median</th><th>Contribution</th></tr></thead>
+            <tbody id="reportContributions"></tbody>
+          </table>
+        </section>
+        <footer class="report-footer" id="reportFooter"></footer>
+      </div>
+    </main>
+    <script>document.addEventListener("DOMContentLoaded", () => { if (window.lucide) window.lucide.createIcons(); });</script>
+  </body>
+</html>

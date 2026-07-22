@@ -1,0 +1,4 @@
+patient_id,lymphocyte,CRP,LCR,PGSGA_patient,prealbumin,prealbumin_unit,tumor_type,stage_group,bmi_group
+P001,0.8,35,,12,150,mg/L,gastric cancer,IV,underweight
+P002,1.2,10,,8,0.18,g/L,lung cancer,III,normal weight
+P003,,,0.12,10,18,mg/dL,colorectal cancer,II,overweight / obesity

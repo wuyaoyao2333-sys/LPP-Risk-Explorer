@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Single Patient - LPP Risk Explorer</title>
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <script defer src="./assets/vendor/bootstrap-5.3.3.bundle.min.js"></script>
+    <script defer src="./assets/vendor/plotly-2.35.2.min.js"></script>
+    <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
+    <script defer src="./assets/js/plots.js?v=1.3.2"></script>
+    <script defer src="./assets/js/common.js?v=1.3.2"></script>
+    <script defer src="./assets/js/single-patient.js?v=1.3.2"></script>
+  </head>
+  <body>
+    <div data-site-header></div>
+    <main>
+      <section class="shell workspace">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Single patient calculator</span>
+            <h1>LPP risk profile</h1>
+          </div>
+          <p>Only LCR, PG-SGA, and prealbumin enter the prediction. Tumor type, stage, and BMI group are used for contextual comparison.</p>
+        </div>
+
+        <div class="two-column">
+          <form class="panel input-panel" id="singlePatientForm">
+            <div class="panel-heading">
+              <h2>Inputs</h2>
+              <span class="privacy-note">Values are processed in this browser.</span>
+            </div>
+
+            <label class="field">
+              <span>Patient ID</span>
+              <input name="patient_id" value="P001" placeholder="Optional" autocomplete="off">
+            </label>
+
+            <div class="segmented" role="radiogroup" aria-label="Input mode">
+              <label><input type="radio" name="input_mode" value="auto_lcr" checked><span>Auto LCR</span></label>
+              <label><input type="radio" name="input_mode" value="direct_lcr"><span>Direct LCR</span></label>
+            </div>
+
+            <div data-mode-panel="auto_lcr" class="mode-panel">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Lymphocyte count</span>
+                  <input type="number" name="lymphocyte" step="any" min="0" value="0.8">
+                  <small>x10^9/L</small>
+                </label>
+                <label class="field">
+                  <span>CRP</span>
+                  <input type="number" name="CRP" step="any" min="0" value="35">
+                  <small>mg/L</small>
+                </label>
+              </div>
+            </div>
+
+            <div data-mode-panel="direct_lcr" class="mode-panel" hidden>
+              <label class="field"><span>LCR</span><input type="number" name="LCR" step="any" min="0"></label>
+            </div>
+
+            <label class="field">
+              <span>PG-SGA score</span>
+              <input type="number" name="PGSGA_patient" step="any" min="0" value="12" required>
+              <small>points</small>
+            </label>
+
+            <div class="field-grid prealbumin-grid">
+              <label class="field"><span>Prealbumin</span><input type="number" name="prealbumin" step="any" min="0" value="150" required></label>
+              <label class="field">
+                <span>Unit</span>
+                <select name="prealbumin_unit">
+                  <option value="mg/L" selected>mg/L</option>
+                  <option value="g/L">g/L</option>
+                  <option value="mg/dL">mg/dL</option>
+                </select>
+              </label>
+            </div>
+            <div class="unit-alert" id="unitAlert" hidden></div>
+
+            <div class="field-grid">
+              <label class="field"><span>Tumor type</span><select name="tumor_type"><option value="">Not selected</option></select></label>
+              <label class="field"><span>TNM stage</span><select name="stage_group"><option value="">Not selected</option></select></label>
+            </div>
+
+            <label class="field"><span>BMI group</span><select name="bmi_group"><option value="">Not selected</option></select></label>
+            <button class="btn btn-primary w-100" id="calculateButton" type="submit"><i data-lucide="play"></i>Calculate risk</button>
+          </form>
+
+          <section class="panel result-panel" id="resultPanel" aria-live="polite">
+            <div class="empty-state" id="resultEmpty">
+              <i data-lucide="radar"></i>
+              <h2>Ready for calculation</h2>
+              <p>Enter the LPP variables to generate a survival curve, percentile position, and report-ready risk summary.</p>
+            </div>
+
+            <div id="resultContent" hidden>
+              <div class="result-topline">
+                <span class="risk-badge" id="riskBadge"></span>
+                <span class="mono" id="resultCutoff"></span>
+              </div>
+              <div class="score-display">
+                <span>Standardized LPP score</span>
+                <strong id="standardizedScore"></strong>
+                <small id="rawScore"></small>
+              </div>
+              <div class="risk-ruler" id="riskRuler" data-score="0" data-cutoff="0.241" data-min="0" data-max="1">
+                <span class="ruler-track"></span>
+                <span class="ruler-marker patient-marker"></span>
+                <span class="ruler-marker cutoff-marker"></span>
+                <span class="ruler-label low-label">Low</span>
+                <span class="ruler-label high-label">High</span>
+              </div>
+
+              <div class="os-grid">
+                <div class="metric-cell"><span>12-month OS</span><strong data-os-month="12"></strong></div>
+                <div class="metric-cell"><span>24-month OS</span><strong data-os-month="24"></strong></div>
+                <div class="metric-cell"><span>36-month OS</span><strong data-os-month="36"></strong></div>
+                <div class="metric-cell subdued"><span>60-month OS</span><strong data-os-month="60"></strong></div>
+              </div>
+
+              <div class="percentile-callout">
+                <span>Overall percentile</span>
+                <strong id="overallPercentile"></strong>
+                <p id="percentileSentence"></p>
+              </div>
+              <div class="result-warnings" id="resultWarnings" hidden></div>
+              <button class="btn btn-outline-secondary w-100" id="openReportButton" type="button"><i data-lucide="file-down"></i>Open printable report</button>
+            </div>
+          </section>
+        </div>
+
+        <div id="resultDetails" hidden>
+          <section class="panel chart-panel">
+            <div class="panel-heading"><h2>Predicted survival curve</h2><span>Patient estimate and risk-group references</span></div>
+            <div id="survivalCurve" class="plot-area"></div>
+          </section>
+
+          <section class="insight-grid">
+            <div class="panel">
+              <div class="panel-heading"><h2>Why this risk?</h2><span>Local contribution from LPP variables</span></div>
+              <div id="contributionBars" class="plot-area compact"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><h2>Reference position</h2><span>Context variables do not alter prediction</span></div>
+              <div class="context-list">
+                <div><span>Same tumor type</span><strong data-percentile="same_tumor_type"></strong></div>
+                <div><span>Same TNM stage</span><strong data-percentile="same_stage"></strong></div>
+                <div><span>Same BMI group</span><strong data-percentile="same_bmi_group"></strong></div>
+              </div>
+              <div id="referenceDistribution" class="plot-area compact"></div>
+            </div>
+          </section>
+
+          <section class="panel simulator-panel">
+            <div class="panel-heading">
+              <div><h2>What-if simulation</h2><span>Explore alternate input values</span></div>
+              <span class="mono" id="simulationStatus">Waiting</span>
+            </div>
+            <div class="simulator-grid">
+              <label class="field"><span>Lymphocyte</span><input type="range" min="0.1" max="5" step="0.1" data-sim="lymphocyte"><input type="number" step="any" data-sim-number="lymphocyte"></label>
+              <label class="field"><span>CRP</span><input type="range" min="0" max="150" step="1" data-sim="CRP"><input type="number" step="any" data-sim-number="CRP"></label>
+              <label class="field"><span>PG-SGA</span><input type="range" min="0" max="40" step="1" data-sim="PGSGA_patient"><input type="number" step="any" data-sim-number="PGSGA_patient"></label>
+              <label class="field"><span>Prealbumin</span><input type="range" min="20" max="600" step="5" data-sim="prealbumin"><input type="number" step="any" data-sim-number="prealbumin"></label>
+            </div>
+            <div class="simulation-summary" id="simulationSummary"></div>
+            <p class="disclaimer-note">This simulation illustrates how changes in model inputs may affect predicted risk. It does not imply a causal treatment effect.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

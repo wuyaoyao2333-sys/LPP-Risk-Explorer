@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cohort Explorer - LPP Risk Explorer</title>
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <script defer src="./assets/vendor/bootstrap-5.3.3.bundle.min.js"></script>
+    <script defer src="./assets/vendor/plotly-2.35.2.min.js"></script>
+    <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
+    <script defer src="./assets/js/plots.js?v=1.3.2"></script>
+    <script defer src="./assets/js/common.js?v=1.3.2"></script>
+    <script defer src="./assets/js/cohort-explorer.js?v=1.3.2"></script>
+  </head>
+  <body>
+    <div data-site-header></div>
+    <main>
+      <section class="shell workspace">
+        <div class="section-heading">
+          <div><span class="eyebrow">Cohort explorer</span><h1>Reference LPP distribution</h1></div>
+          <p>Standardized LPP scores across tumor type, TNM stage, BMI group, and model-defined risk group.</p>
+        </div>
+
+        <section class="panel chart-panel">
+          <div class="panel-heading"><h2>Distribution by tumor type</h2><span>Boxplot with patient-level points</span></div>
+          <div class="chart-loading" data-chart-loading><span class="loading-ring"></span><span>Loading cohort</span></div>
+          <div id="tumorDistribution" class="plot-area tall"></div>
+        </section>
+
+        <section class="insight-grid">
+          <div class="panel"><div class="panel-heading"><h2>TNM stage</h2><span>I-IV</span></div><div id="stageDistribution" class="plot-area"></div></div>
+          <div class="panel"><div class="panel-heading"><h2>BMI group</h2><span>Context only</span></div><div id="bmiDistribution" class="plot-area"></div></div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-heading"><h2>Risk group distribution</h2><span>Cutoff 0.241</span></div>
+          <div id="riskDistribution" class="plot-area"></div>
+        </section>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

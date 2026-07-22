@@ -1,53 +1,50 @@
----
-title: LPP Risk Explorer
-emoji: 🧪
-colorFrom: blue
-colorTo: red
-sdk: docker
-app_port: 7860
----
-
 # LPP Risk Explorer
 
-LPP Risk Explorer is a Flask web calculator for overall survival risk estimation in nutritionally at-risk solid tumor patients. It uses only LCR, PG-SGA, and prealbumin for prediction; tumor type, TNM stage, and BMI group are used only for contextual percentile comparison.
+LPP Risk Explorer estimates overall survival risk in nutritionally at-risk solid tumor patients from LCR, PG-SGA, and prealbumin. Risk classification uses the article-standardized cutoff of `0.241`.
 
-## Install
+The production website is a browser-only application. The fitted Random Survival Forest is exported into compact tree data and evaluated directly in JavaScript, so no Python server, Docker container, database, or patient-data upload is required.
 
-```bash
-cd LPP_Risk_Explorer
-pip install -r requirements.txt
-```
+## Deploy to EdgeOne Pages
 
-## Run
+[![Deploy with EdgeOne Makers](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/pages/new?repository-url=https%3A%2F%2Fgithub.com%2Fwuyaoyao2333-sys%2FLPP-Risk-Explorer&output-directory=site)
 
-```bash
-python app.py
-```
-
-Then open http://127.0.0.1:5057.
-
-## Hugging Face Spaces Docker Deployment
-
-Create a new Hugging Face Space, choose **Docker** as the SDK, and upload the contents of this directory. The app listens on port `7860` in Docker.
-
-The Space uses:
+Import this repository into EdgeOne Pages and use:
 
 ```text
-Dockerfile
-requirements.txt
-app.py
-templates/
-static/
-config/
-data/
-models/final_LPP_model.joblib
+Production branch: main
+Root directory: ./
+Framework preset: Other
+Build command: leave blank
+Output directory: site
+Environment variables: none
 ```
 
-Hugging Face will build the image automatically after upload.
+The repository-level `edgeone.json` also fixes the output directory to `site`.
 
-## Model Files
+## Static Site
 
-The app expects:
+The deployable site is under `site/` and includes:
+
+- Single-patient prediction
+- Article-standardized score and `0.241` risk grouping
+- 12-, 24-, 36-, and 60-month survival estimates
+- Patient and reference survival curves
+- Reference percentiles and cohort plots
+- What-if simulation
+- Browser-local batch CSV prediction and download
+- Printable individual report
+
+Preview it locally with:
+
+```bash
+python -m http.server 4173 --directory site
+```
+
+Then open `http://127.0.0.1:4173/`.
+
+## Model Export
+
+The fitted Python model remains the source of truth:
 
 ```text
 models/final_LPP_model.joblib
@@ -56,97 +53,59 @@ data/reference_distribution.csv
 data/survival_probability_lookup.csv
 ```
 
-The current scaffold already includes `models/final_LPP_model.joblib` and reference data generated from the local project outputs. If you replace the model, keep the same bundle interface:
+After replacing any source model or reference data, regenerate the browser artifacts:
 
-```text
-model
-imputer
-scaler
-base_features = ["risk_LCR", "PGSGA_patient", "risk_prealbumin"]
-triad_weights
-add_triad_score
+```bash
+python scripts/export_static_model.py
 ```
 
-## Expected Inputs
-
-Single-patient mode supports two formats.
-
-Format A calculates LCR:
+This writes:
 
 ```text
-lymphocyte, CRP, PGSGA_patient, prealbumin, prealbumin_unit
+site/assets/data/model.json
+site/assets/data/reference.json
 ```
 
-Format B uses LCR directly:
+## Model Parity Check
+
+The parity test generates 300 deterministic cases and compares the JavaScript implementation with the fitted Python model for raw score, standardized score, risk group, full displayed curve, and survival probabilities.
+
+```bash
+set NODE_BINARY=C:\path\to\node.exe
+python tests/verify_static_parity.py
+```
+
+## Legacy Flask App
+
+The original Flask implementation is retained as the model-validation reference and can still be run locally:
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+It listens on `http://127.0.0.1:5057` by default.
+
+## Input Formats
+
+Auto-calculated LCR:
 
 ```text
-LCR, PGSGA_patient, prealbumin, prealbumin_unit
+lymphocyte,CRP,PGSGA_patient,prealbumin,prealbumin_unit
 ```
 
-Optional context fields:
+Direct LCR:
 
 ```text
-tumor_type, stage_group, bmi_group
+LCR,PGSGA_patient,prealbumin,prealbumin_unit
 ```
 
-These context fields do not enter the prediction.
+Optional context fields `tumor_type`, `stage_group`, and `bmi_group` affect percentile comparison only and do not enter model prediction.
 
-## Unit Rules
-
-Prealbumin is converted to mg/L:
+Prealbumin units are converted to mg/L:
 
 ```text
 mg/L  -> value
 g/L   -> value * 1000
 mg/dL -> value * 10
 ```
-
-The app warns, but does not silently change user inputs, when converted prealbumin is outside 20-600 mg/L.
-
-## Single-Patient Mode
-
-Open `/single-patient`, enter the LPP variables, and run calculation. The result includes:
-
-- Article-standardized LPP score and raw model score
-- Low-risk or high-risk group
-- 12-, 24-, 36-, and 60-month OS probabilities
-- Patient-specific survival curve
-- Variable contribution bars
-- Reference cohort percentile
-- What-if simulation
-- Print-ready report page
-
-## Batch Mode
-
-Open `/batch-prediction` and upload a CSV. The output file includes:
-
-```text
-patient_id,LCR,prealbumin_mg_L,LPP_score,normalized_LPP,raw_LPP_score,risk_group,OS_12m,OS_24m,OS_36m,OS_60m,warnings
-```
-
-The page also shows risk-group distribution and LPP score histogram.
-
-## Output Interpretation
-
-Higher standardized LPP score indicates higher model-estimated risk. Risk classification uses the article-reported cutoff of `0.241`; the fixed raw-score conversion anchor and normalization parameters are stored in `config/cutoff.json`. Survival probabilities are model-based estimates and should be interpreted in clinical context.
-
-## Customize Reference Distributions
-
-Replace `data/reference_distribution.csv` with a CSV containing:
-
-```text
-record_id,cohort,tumor_type,stage_group,bmi_group,LCR,PGSGA_patient,prealbumin_mg_L,LPP_score,normalized_LPP,raw_LPP_score,risk_group
-```
-
-Replace `data/survival_probability_lookup.csv` to update low-risk and high-risk reference curves.
-
-## Tests
-
-```bash
-pip install pytest
-pytest
-```
-
-## Disclaimer
-
-The LPP Risk Explorer is intended for research use and clinical decision support only. It does not provide medical advice and should not replace clinician judgment. Predicted survival probabilities are model-based estimates and should be interpreted in the context of clinical evaluation.
