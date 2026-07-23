@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Single Patient - LPP Risk Explorer</title>
     <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.3">
     <script defer src="./assets/vendor/bootstrap-5.3.3.bundle.min.js"></script>
     <script defer src="./assets/vendor/plotly-2.35.2.min.js"></script>
     <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
-    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
-    <script defer src="./assets/js/plots.js?v=1.3.2"></script>
-    <script defer src="./assets/js/common.js?v=1.3.2"></script>
-    <script defer src="./assets/js/single-patient.js?v=1.3.2"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.3"></script>
+    <script defer src="./assets/js/plots.js?v=1.3.3"></script>
+    <script defer src="./assets/js/common.js?v=1.3.3"></script>
+    <script defer src="./assets/js/single-patient.js?v=1.3.3"></script>
   </head>
   <body>
     <div data-site-header></div>
@@ -102,11 +102,10 @@
                 <span class="risk-badge" id="riskBadge"></span>
                 <span class="mono" id="resultCutoff"></span>
               </div>
-              <div class="score-display">
-                <span>Standardized LPP score</span>
-                <strong id="standardizedScore"></strong>
-                <small id="rawScore"></small>
-              </div>
+                <div class="score-display">
+                  <span>Normalized LPP score</span>
+                  <strong id="normalizedScore"></strong>
+                </div>
               <div class="risk-ruler" id="riskRuler" data-score="0" data-cutoff="0.241" data-min="0" data-max="1">
                 <span class="ruler-track"></span>
                 <span class="ruler-marker patient-marker"></span>

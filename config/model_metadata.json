@@ -1,6 +1,6 @@
 {
   "model_name": "LPP Risk Explorer",
-  "score_name": "LPP score",
+  "score_name": "Normalized LPP score",
   "version": "1.2.0",
   "model_type": "Random Survival Forest",
   "model_file": "models/final_LPP_model.joblib",
@@ -30,8 +30,8 @@
   "model_fit_scope": "Full-cohort-fitted final LPP model",
   "cutoff": 0.241,
   "raw_cutoff": 257.6227437747707,
-  "cutoff_source": "Article-reported standardized LPP cutoff",
-  "normalization_method": "Fixed linear conversion from the raw model score to the article-standardized LPP scale",
+  "cutoff_source": "Article-reported normalized LPP cutoff",
+  "normalization_method": "Fixed linear conversion from the raw model score to the normalized LPP scale",
   "normalization_origin": 0.0,
   "normalization_scale": 1068.9740405592145,
   "score_min_reference": 0.0,

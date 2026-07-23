@@ -133,7 +133,7 @@
     const os24Original = Number(original.survival["24"]);
     const os24Sim = Number(simulated.survival["24"]);
     el.innerHTML = `
-      <div><span>Standardized LPP score</span><strong>${window.LPPPlots.score(original.LPP_score)} -> ${window.LPPPlots.score(simulated.LPP_score)}</strong></div>
+      <div><span>Normalized LPP score</span><strong>${window.LPPPlots.score(original.LPP_score)} -> ${window.LPPPlots.score(simulated.LPP_score)}</strong></div>
       <div><span>Risk group</span><strong>${original.risk_group} -> ${simulated.risk_group}</strong></div>
       <div><span>24-month OS</span><strong>${window.LPPPlots.percent(os24Original)} -> ${window.LPPPlots.percent(os24Sim)}</strong></div>
     `;

@@ -12,8 +12,8 @@
   let allResults = [];
 
   const outputColumns = [
-    "patient_id", "LCR", "prealbumin_mg_L", "LPP_score", "normalized_LPP",
-    "raw_LPP_score", "risk_group", "OS_12m", "OS_24m", "OS_36m", "OS_60m",
+    "patient_id", "LCR", "prealbumin_mg_L", "normalized_LPP_score",
+    "risk_group", "OS_12m", "OS_24m", "OS_36m", "OS_60m",
     "warnings", "tumor_type", "stage_group", "bmi_group",
   ];
 
@@ -86,9 +86,7 @@
       patient_id: payload.patient_id || `row_${index + 1}`,
       LCR: result.inputs?.LCR ?? "",
       prealbumin_mg_L: result.inputs?.prealbumin_mg_L ?? "",
-      LPP_score: result.LPP_score ?? "",
-      normalized_LPP: result.normalized_LPP ?? "",
-      raw_LPP_score: result.raw_LPP_score ?? "",
+      normalized_LPP_score: result.LPP_score ?? "",
       risk_group: result.risk_group ?? "",
       OS_12m: result.survival?.["12"] ?? "",
       OS_24m: result.survival?.["24"] ?? "",
@@ -109,8 +107,8 @@
 
   function displayValue(key, value) {
     if (value === "" || value === null || value === undefined) return "";
-    if (["LPP_score", "normalized_LPP"].includes(key)) return Number(value).toFixed(3);
-    if (["raw_LPP_score", "LCR", "prealbumin_mg_L"].includes(key)) return Number(value).toFixed(2);
+    if (key === "normalized_LPP_score") return Number(value).toFixed(3);
+    if (["LCR", "prealbumin_mg_L"].includes(key)) return Number(value).toFixed(2);
     if (key.startsWith("OS_")) return `${(Number(value) * 100).toFixed(1)}%`;
     return value;
   }
@@ -123,8 +121,8 @@
   }
 
   function renderSummary(records) {
-    const valid = records.filter((row) => Number.isFinite(Number(row.LPP_score)) && row.LPP_score !== "");
-    const scores = valid.map((row) => Number(row.LPP_score)).sort((left, right) => left - right);
+    const valid = records.filter((row) => Number.isFinite(Number(row.normalized_LPP_score)) && row.normalized_LPP_score !== "");
+    const scores = valid.map((row) => Number(row.normalized_LPP_score)).sort((left, right) => left - right);
     const midpoint = Math.floor(scores.length / 2);
     const median = !scores.length ? null : scores.length % 2 ? scores[midpoint] : (scores[midpoint - 1] + scores[midpoint]) / 2;
     document.getElementById("batchValidCount").textContent = valid.length;

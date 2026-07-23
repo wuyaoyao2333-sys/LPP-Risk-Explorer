@@ -119,9 +119,8 @@
           <span class="mono">Cutoff {{ "%.3f"|format(result.cutoff) }}</span>
         </div>
         <div class="score-display">
-          <span>Standardized LPP score</span>
+          <span>Normalized LPP score</span>
           <strong>{{ "%.3f"|format(result.LPP_score) }}</strong>
-          <small>Raw model score {{ "%.2f"|format(result.raw_LPP_score) }}</small>
         </div>
         <div
           class="risk-ruler"
@@ -153,7 +152,7 @@
         <div class="percentile-callout">
           <span>Overall percentile</span>
           <strong>{{ "%.0f"|format(result.percentiles.overall or 0) }}%</strong>
-          <p>This patient's standardized LPP score is higher than {{ "%.0f"|format(result.percentiles.overall or 0) }}% of patients in the reference cohort.</p>
+          <p>This patient's normalized LPP score is higher than {{ "%.0f"|format(result.percentiles.overall or 0) }}% of patients in the reference cohort.</p>
         </div>
 
         <form action="{{ url_for('report') }}" method="post" target="_blank">

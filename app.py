@@ -288,14 +288,14 @@ def get_reference_distribution() -> pd.DataFrame:
         raw_column = "raw_LPP_score" if "raw_LPP_score" in REFERENCE_CACHE else "LPP_score"
         raw_scores = pd.to_numeric(REFERENCE_CACHE.get(raw_column), errors="coerce")
         REFERENCE_CACHE["raw_LPP_score"] = raw_scores
-        standardized_scores = raw_scores.map(
+        normalized_scores = raw_scores.map(
             lambda value: normalize_score(float(value)) if pd.notna(value) else np.nan
         )
-        REFERENCE_CACHE["LPP_score"] = standardized_scores
-        REFERENCE_CACHE["normalized_LPP"] = standardized_scores
-        valid = standardized_scores.notna()
+        REFERENCE_CACHE["LPP_score"] = normalized_scores
+        REFERENCE_CACHE["normalized_LPP"] = normalized_scores
+        valid = normalized_scores.notna()
         REFERENCE_CACHE.loc[valid, "risk_group"] = np.where(
-            standardized_scores.loc[valid] >= get_cutoff(),
+            normalized_scores.loc[valid] >= get_cutoff(),
             "High risk",
             "Low risk",
         )
@@ -678,9 +678,7 @@ def predict_batch_frame(frame: pd.DataFrame) -> pd.DataFrame:
                 "patient_id": payload["patient_id"] or f"row_{idx + 1}",
                 "LCR": result.get("inputs", {}).get("LCR"),
                 "prealbumin_mg_L": result.get("inputs", {}).get("prealbumin_mg_L"),
-                "LPP_score": result.get("LPP_score"),
-                "normalized_LPP": result.get("normalized_LPP"),
-                "raw_LPP_score": result.get("raw_LPP_score"),
+                "normalized_LPP_score": result.get("LPP_score"),
                 "risk_group": result.get("risk_group"),
                 "OS_12m": result.get("survival", {}).get("12"),
                 "OS_24m": result.get("survival", {}).get("24"),
@@ -696,12 +694,12 @@ def predict_batch_frame(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def batch_summary(predictions: pd.DataFrame) -> dict[str, Any]:
-    valid = predictions.dropna(subset=["LPP_score"])
+    valid = predictions.dropna(subset=["normalized_LPP_score"])
     return {
         "n": int(len(predictions)),
         "valid_n": int(len(valid)),
         "high_risk_n": int((valid["risk_group"] == "High risk").sum()) if len(valid) else 0,
-        "median_score": float(valid["LPP_score"].median()) if len(valid) else None,
+        "median_score": float(valid["normalized_LPP_score"].median()) if len(valid) else None,
     }
 
 

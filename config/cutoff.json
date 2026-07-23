@@ -3,8 +3,8 @@
   "raw_cutoff": 257.6227437747707,
   "normalization_origin": 0.0,
   "normalization_scale": 1068.9740405592145,
-  "normalization_rule": "standardized_LPP = clip((raw_score - normalization_origin) / normalization_scale, 0, 1)",
-  "score_direction": "higher standardized score indicates higher risk",
-  "risk_group_rule": "High risk if standardized LPP score >= 0.241; otherwise low risk.",
-  "source": "Article-reported standardized LPP cutoff; raw model boundary retained as the fixed conversion anchor"
+  "normalization_rule": "normalized_LPP = clip((raw_score - normalization_origin) / normalization_scale, 0, 1)",
+  "score_direction": "higher normalized LPP score indicates higher risk",
+  "risk_group_rule": "High risk if normalized LPP score >= 0.241; otherwise low risk.",
+  "source": "Article-reported normalized LPP cutoff; raw model boundary retained as the fixed conversion anchor"
 }

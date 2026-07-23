@@ -109,12 +109,12 @@
         marker: {
           color: rows.map((row) => (row.delta_score >= 0 ? highColor : lowColor)),
         },
-        hovertemplate: "%{y}<br>Delta standardized score %{x:.3f}<extra></extra>",
+        hovertemplate: "%{y}<br>Delta normalized LPP score %{x:.3f}<extra></extra>",
       },
     ];
     const layout = plotLayout("", 310);
     layout.margin.l = 126;
-    layout.xaxis.title = "Change in standardized LPP score";
+    layout.xaxis.title = "Change in normalized LPP score";
     layout.yaxis.title = "";
     layout.yaxis.automargin = true;
     window.Plotly.newPlot(el, traces, layout, { displayModeBar: false, responsive: true });
@@ -130,11 +130,11 @@
         type: "histogram",
         name: "Reference cohort",
         marker: { color: "#9fb6d6", line: { color: "#ffffff", width: 1 } },
-        hovertemplate: "Standardized score %{x:.3f}<br>n %{y}<extra></extra>",
+        hovertemplate: "Normalized LPP score %{x:.3f}<br>n %{y}<extra></extra>",
       },
     ];
     const layout = plotLayout("", 300);
-    layout.xaxis.title = "Standardized LPP score";
+    layout.xaxis.title = "Normalized LPP score";
     layout.xaxis.range = [0, 1];
     layout.yaxis.title = "Patients";
     layout.shapes = [
@@ -206,12 +206,12 @@
         marker: { size: 4, color: "#546179", opacity: 0.55 },
         line: { color: key === "risk_group" && group === "High risk" ? highColor : lowColor },
         fillcolor: "rgba(255,255,255,0.4)",
-        hovertemplate: `${group}<br>Standardized LPP %{y:.3f}<extra></extra>`,
+        hovertemplate: `${group}<br>Normalized LPP score %{y:.3f}<extra></extra>`,
       };
     });
     const layout = plotLayout(title, elementId === "tumorDistribution" ? 520 : 380);
     layout.xaxis.title = "";
-    layout.yaxis.title = "Standardized LPP score";
+    layout.yaxis.title = "Normalized LPP score";
     layout.yaxis.range = [0, 1.02];
     layout.showlegend = false;
     layout.boxmode = "group";
@@ -260,14 +260,14 @@
     const histEl = document.getElementById("batchHistogram");
     if (histEl) {
       const layout = plotLayout("", 310);
-      layout.xaxis.title = "Standardized LPP score";
+      layout.xaxis.title = "Normalized LPP score";
       layout.xaxis.range = [0, 1];
       layout.yaxis.title = "Rows";
       window.Plotly.newPlot(
         histEl,
         [
           {
-            x: records.map((row) => Number(row.LPP_score)).filter(Number.isFinite),
+            x: records.map((row) => Number(row.normalized_LPP_score ?? row.LPP_score)).filter(Number.isFinite),
             type: "histogram",
             marker: { color: "#9fb6d6", line: { color: "#ffffff", width: 1 } },
           },

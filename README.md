@@ -1,6 +1,6 @@
 # LPP Risk Explorer
 
-LPP Risk Explorer estimates overall survival risk in nutritionally at-risk solid tumor patients from LCR, PG-SGA, and prealbumin. Risk classification uses the article-standardized cutoff of `0.241`.
+LPP Risk Explorer estimates overall survival risk in nutritionally at-risk solid tumor patients from LCR, PG-SGA, and prealbumin. Risk classification uses the article-defined normalized cutoff of `0.241`.
 
 The production website is a browser-only application. The fitted Random Survival Forest is exported into compact tree data and evaluated directly in JavaScript, so no Python server, Docker container, database, or patient-data upload is required.
 
@@ -26,7 +26,7 @@ The repository-level `edgeone.json` also fixes the output directory to `site`.
 The deployable site is under `site/` and includes:
 
 - Single-patient prediction
-- Article-standardized score and `0.241` risk grouping
+- Normalized LPP score and `0.241` risk grouping
 - 12-, 24-, 36-, and 60-month survival estimates
 - Patient and reference survival curves
 - Reference percentiles and cohort plots
@@ -68,7 +68,7 @@ site/assets/data/reference.json
 
 ## Model Parity Check
 
-The parity test generates 300 deterministic cases and compares the JavaScript implementation with the fitted Python model for raw score, standardized score, risk group, full displayed curve, and survival probabilities.
+The parity test generates 300 deterministic cases and compares the JavaScript implementation with the fitted Python model for raw score, normalized score, risk group, full displayed curve, and survival probabilities.
 
 ```bash
 set NODE_BINARY=C:\path\to\node.exe

@@ -105,8 +105,7 @@
     badge.classList.toggle("is-high", result.risk_group === "High risk");
     badge.classList.toggle("is-low", result.risk_group === "Low risk");
     setText("#resultCutoff", `Cutoff ${result.cutoff.toFixed(3)}`);
-    setText("#standardizedScore", result.LPP_score.toFixed(3));
-    setText("#rawScore", `Raw model score ${result.raw_LPP_score.toFixed(2)}`);
+    setText("#normalizedScore", result.LPP_score.toFixed(3));
 
     const ruler = document.getElementById("riskRuler");
     ruler.dataset.score = result.LPP_score;
@@ -120,7 +119,7 @@
     setText("#overallPercentile", `${percentile.toFixed(0)}%`);
     setText(
       "#percentileSentence",
-      `This patient's standardized LPP score is higher than ${percentile.toFixed(0)}% of patients in the reference cohort.`,
+      `This patient's normalized LPP score is higher than ${percentile.toFixed(0)}% of patients in the reference cohort.`,
     );
     renderWarnings(result);
     window.LPPPlots.renderSurvivalCurve(result, "survivalCurve");
@@ -229,7 +228,7 @@
 
   function renderSimulationSummary(original, simulated) {
     document.getElementById("simulationSummary").innerHTML = `
-      <div><span>Standardized LPP score</span><strong>${window.LPPPlots.score(original.LPP_score)} -> ${window.LPPPlots.score(simulated.LPP_score)}</strong></div>
+      <div><span>Normalized LPP score</span><strong>${window.LPPPlots.score(original.LPP_score)} -> ${window.LPPPlots.score(simulated.LPP_score)}</strong></div>
       <div><span>Risk group</span><strong>${escapeHtml(original.risk_group)} -> ${escapeHtml(simulated.risk_group)}</strong></div>
       <div><span>24-month OS</span><strong>${window.LPPPlots.percent(original.survival["24"])} -> ${window.LPPPlots.percent(simulated.survival["24"])}</strong></div>`;
   }

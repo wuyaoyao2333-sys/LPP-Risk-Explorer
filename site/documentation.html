@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Documentation - LPP Risk Explorer</title>
     <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.2">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.3.3">
     <script defer src="./assets/vendor/bootstrap-5.3.3.bundle.min.js"></script>
     <script defer src="./assets/vendor/lucide-1.23.0.min.js"></script>
-    <script defer src="./assets/js/lpp-model.js?v=1.3.2"></script>
-    <script defer src="./assets/js/common.js?v=1.3.2"></script>
+    <script defer src="./assets/js/lpp-model.js?v=1.3.3"></script>
+    <script defer src="./assets/js/common.js?v=1.3.3"></script>
   </head>
   <body>
     <div data-site-header></div>
@@ -21,11 +21,11 @@
         </div>
 
         <section class="doc-grid">
-          <article class="panel"><h2>What is LPP score?</h2><p>LPP combines inflammation, nutrition assessment, and visceral protein status through LCR, PG-SGA, and prealbumin.</p></article>
+          <article class="panel"><h2>What is the normalized LPP score?</h2><p>LPP combines inflammation, nutrition assessment, and visceral protein status through LCR, PG-SGA, and prealbumin.</p></article>
           <article class="panel"><h2>Required inputs</h2><p>LCR or lymphocyte plus CRP, PG-SGA score, and prealbumin. Prealbumin is converted internally to mg/L.</p></article>
           <article class="panel"><h2>LCR calculation</h2><p>When lymphocyte and CRP are supplied, LCR is calculated as lymphocyte / max(CRP, 0.1).</p></article>
           <article class="panel"><h2>Unit handling</h2><p>Prealbumin supports mg/L, g/L, and mg/dL. Values are harmonized to mg/L before model scoring.</p></article>
-          <article class="panel"><h2>Risk groups</h2><p>High risk is assigned when the standardized LPP score is greater than or equal to 0.241.</p></article>
+          <article class="panel"><h2>Risk groups</h2><p>High risk is assigned when the normalized LPP score is greater than or equal to 0.241.</p></article>
           <article class="panel"><h2>Survival probabilities</h2><p>The Random Survival Forest estimates overall survival probabilities at 12, 24, 36, and 60 months.</p></article>
           <article class="panel"><h2>Model performance</h2><p>Training C-index 0.757, internal validation C-index 0.785, and external validation C-index 0.756.</p></article>
           <article class="panel"><h2>Context variables</h2><p>Tumor type, TNM stage, and BMI group are used only for reference percentile comparison and do not alter the LPP prediction.</p></article>
