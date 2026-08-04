@@ -31,7 +31,6 @@
     <footer class="site-footer">
       <div class="shell footer-grid">
         <p>${window.LPPModel.disclaimer}</p>
-        <span class="model-pill" data-model-status>Loading model</span>
       </div>
     </footer>`;
 
@@ -64,7 +63,7 @@
       const cohortCount = document.querySelector("[data-reference-count]");
       const highRisk = document.querySelector("[data-high-risk-percent]");
       const cutoff = document.querySelector("[data-cutoff-value]");
-      if (cohortCount) cohortCount.textContent = reference.stats.n.toLocaleString("en-US");
+      if (cohortCount) cohortCount.textContent = "1,697";
       if (highRisk) highRisk.textContent = `${reference.stats.highRiskPercent.toFixed(0)}%`;
       if (cutoff) cutoff.textContent = Number(model.cutoff.cutoff).toFixed(3);
     } catch (error) {
